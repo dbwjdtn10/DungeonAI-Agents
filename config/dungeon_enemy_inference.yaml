@@ -1,0 +1,50 @@
+# ML-Agents Inference Configuration for DungeonAI Enemy Agent
+# Used for running trained models in inference mode without training
+
+behaviors:
+  DungeonEnemy:
+    inference:
+      type: onnx
+      # Path to ONNX model (relative to project root)
+      model_path: models/DungeonEnemy/DungeonEnemy.onnx
+
+      # Inference settings
+      use_recurrent: false
+      memory_size: 0
+      deterministic: false
+      deterministic_reset: true
+
+      # Execution settings
+      num_inference_threads: 4
+      inference_device: gpu  # Options: gpu, cpu, auto
+      fp16: false
+
+    # Environment settings
+    environment:
+      seed: 42
+      num_parallel_envs: 8
+      max_episode_length: 1000
+      episode_timeout: 600
+      physics_fps: 50
+      graphics_quality: 2
+
+    # Evaluation settings
+    evaluation:
+      num_episodes: 100
+      deterministic_actions: false
+      record_video: true
+      video_path: logs/videos
+      video_frames_per_second: 30
+      render_mode: rgb_array
+
+    # Curriculum settings for inference
+    curriculum:
+      enabled: false  # Use static curriculum for inference testing
+      current_lesson: Lesson3
+
+    # Monitoring and logging
+    monitoring:
+      log_level: INFO
+      log_interval: 10
+      enable_monitoring: true
+      monitoring_path: logs/inference_monitoring.jsonl
